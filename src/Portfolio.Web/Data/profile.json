@@ -1,0 +1,85 @@
+{
+  "name": "Tokelo Mashiane",
+  "firstName": "Tokelo",
+  "role": "Junior .NET Developer",
+  "headline": "I build websites and web applications with C#, ASP.NET Core and SQL Server, and I've just completed a BSc in Information Technology.",
+  "email": "tokelo.mashiane.dev@gmail.com",
+  "website": "https://tokelomashiane.com",
+  "availability": "Open to junior developer roles and freelance projects",
+  "seoDescription": "Tokelo Mashiane is a junior .NET developer who builds websites and web applications with C#, ASP.NET Core and SQL Server. Projects, experience and CV.",
+  "cvUrl": "files/tokelo-mashiane-cv.pdf",
+  "photo": null,
+
+  "about": [
+    "I'm a junior .NET developer. I completed a BSc in Information Technology (NQF 7) at Richfield Graduate Institute of Technology in 2026, and I graduate in 2027. I like building practical software that solves a real problem for a business or a community.",
+    "Since April 2025 I've worked part-time as an IT and operations assistant at Lawforce Protection Services. I built and maintain the company's website and the online system its training centre uses for student registrations.",
+    "Outside of work I play a lot of games, Halo and Call of Duty especially, and I'm teaching myself game development. If I make a game, you'll find it here."
+  ],
+
+  "aiNote": "I use AI tools such as ChatGPT, GitHub Copilot and Claude to learn faster, review my code and get past problems. This site was built with an AI pair programmer, and I'm working through every part of it so I can maintain it myself.",
+
+  "contactBlurb": "I'm looking for a junior developer role, and I also take on freelance work. If you need a website or web app built, or you'd like to talk about a role, email me.",
+
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/ProvenObject" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tokelo-mashiane-4431bb416/" }
+  ],
+
+  "skills": [
+    { "title": "Languages", "items": [ "C#", "Java", "JavaScript", "SQL", "HTML & CSS" ] },
+    { "title": "Frameworks & platforms", "items": [ "ASP.NET Core", ".NET", "Spring Boot", "Android", "Node.js & Express" ] },
+    { "title": "Data", "items": [ "SQL Server", "SQLite", "JSON" ] },
+    { "title": "Tools", "items": [ "Git & GitHub", "Visual Studio", "VS Code", "Android Studio", "IIS & Windows hosting" ] }
+  ],
+
+  "learning": [
+    "C# and object-oriented design, in more depth",
+    "ASP.NET Core web APIs",
+    "Entity Framework Core",
+    "Unit testing with xUnit",
+    "Game development"
+  ],
+
+  "experience": [
+    {
+      "title": "IT and Operations Assistant (part-time)",
+      "organisation": "Lawforce Protection Services",
+      "period": "Apr 2025 – present",
+      "url": "https://lawforceps.co.za/",
+      "points": [
+        "Built and maintain the company website (lawforceps.co.za), including secure administrator access.",
+        "Built and maintain the online system that captures, stores, updates and retrieves student registration records for the training centre.",
+        "Support PSIRA training administration: learner documents, uploads and course reports.",
+        "Prepare tender submissions, service quotations and monthly duty rosters for client sites."
+      ]
+    }
+  ],
+
+  "education": [
+    {
+      "title": "BSc Information Technology (NQF 7)",
+      "organisation": "Richfield Graduate Institute of Technology",
+      "period": "2024 – 2026",
+      "points": [
+        "Completed in 2026, graduating in 2027.",
+        "Strongest results: Web Technology 86%, Information Systems 79%, Programming 76%, Networks 74%.",
+        "Modules include Database Systems, Software Engineering, Cyber Security, Artificial Intelligence and Mobile App Development."
+      ]
+    },
+    {
+      "title": "National Senior Certificate (Bachelor's admission)",
+      "organisation": "Carleton Jones High School",
+      "period": "2023",
+      "points": []
+    }
+  ],
+
+  "cv": {
+    "summary": "I'm a junior .NET developer who builds websites and web applications with C#, ASP.NET Core and SQL Server. I completed a BSc in Information Technology (NQF 7) in 2026 and graduate in 2027. Since April 2025 I've built and maintained the website and student-registration system of a security company and training centre, where I also support the office administration part-time.",
+    "extras": [
+      "Languages: English, Sepedi, Sesotho and Setswana; some Afrikaans, isiZulu and isiXhosa",
+      "Driver's licence: Code C1",
+      "References available on request"
+    ]
+  }
+}

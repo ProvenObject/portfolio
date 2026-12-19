@@ -1,0 +1,30 @@
+@*
+    _TimelineEntry.cshtml: one job or qualification in the Experience section.
+    Usage: <partial name="_TimelineEntry" model="entry" />
+*@
+@model TimelineEntry
+
+<li class="timeline__item">
+    <p class="timeline__period">@Model.Period</p>
+    <h3 class="timeline__title">@Model.Title</h3>
+    <p class="timeline__org">
+        @if (Model.Url is not null)
+        {
+            <a href="@Model.Url" target="_blank" rel="noopener">@Model.Organisation</a>
+        }
+        else
+        {
+            @Model.Organisation
+        }
+    </p>
+
+    @if (Model.Points.Count > 0)
+    {
+        <ul class="bullets">
+            @foreach (var point in Model.Points)
+            {
+                <li>@point</li>
+            }
+        </ul>
+    }
+</li>

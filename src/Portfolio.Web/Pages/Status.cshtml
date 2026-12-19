@@ -1,0 +1,27 @@
+@page "/status/{code:int}"
+@model StatusModel
+@{
+    ViewData["Title"] = Model.IsNotFound ? "Page not found" : $"Error {Model.Code}";
+}
+
+<section class="status-page">
+    <div class="container">
+        <p class="status-page__code">Error @Model.Code</p>
+
+        @if (Model.IsNotFound)
+        {
+            <h1>Page not found</h1>
+            <p class="status-page__text">The page you're looking for doesn't exist or has moved.</p>
+        }
+        else
+        {
+            <h1>Something went wrong</h1>
+            <p class="status-page__text">The server couldn't handle that request. Please go back and try again.</p>
+        }
+
+        <div class="actions">
+            <a class="btn btn--primary" asp-page="/Index">Back to home</a>
+            <a class="btn" asp-page="/Projects/Index">See all projects</a>
+        </div>
+    </div>
+</section>

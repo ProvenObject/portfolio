@@ -1,0 +1,129 @@
+@page "/projects/{slug}"
+@model Portfolio.Web.Pages.Projects.DetailsModel
+@{
+    var project = Model.Project;
+    ViewData["Title"] = project.Title;
+    ViewData["Description"] = project.Summary;
+}
+
+<article>
+    <header class="page-head">
+        <div class="container">
+            <a class="back-link" asp-page="/Projects/Index">← All projects</a>
+
+            <p class="project-meta">
+                <span class="status @project.Status.CssClass()">@project.Status.Label()</span>
+                @if (project.Year is not null)
+                {
+                    <span>@project.Year</span>
+                }
+                @if (project.Role is not null)
+                {
+                    <span>@project.Role</span>
+                }
+            </p>
+
+            <h1>@project.Title</h1>
+            <p class="page-head__lead">@project.Summary</p>
+
+            @if (project.LiveUrl is not null || project.SourceUrl is not null)
+            {
+                <div class="actions">
+                    @if (project.LiveUrl is not null)
+                    {
+                        <a class="btn btn--primary" href="@project.LiveUrl" target="_blank" rel="noopener">Visit the live site ↗</a>
+                    }
+                    @if (project.SourceUrl is not null)
+                    {
+                        <a class="btn" href="@project.SourceUrl" target="_blank" rel="noopener">View the code ↗</a>
+                    }
+                </div>
+            }
+        </div>
+    </header>
+
+    <div class="container">
+        @* The screenshot only shows when projects.json gives the project an "image" *@
+        @if (project.Image is not null)
+        {
+            <figure class="project-shot">
+                <img src="@Url.Content("~/" + project.Image)" alt="Screenshot of @project.Title" width="1200" height="750" />
+            </figure>
+        }
+
+        <div class="project-body">
+            <div class="prose">
+                @if (project.Description.Count > 0)
+                {
+                    <h2>Overview</h2>
+                    @foreach (var paragraph in project.Description)
+                    {
+                        <p>@paragraph</p>
+                    }
+                }
+
+                @if (project.Highlights.Count > 0)
+                {
+                    <h2>Highlights</h2>
+                    <ul class="bullets">
+                        @foreach (var highlight in project.Highlights)
+                        {
+                            <li>@highlight</li>
+                        }
+                    </ul>
+                }
+
+                @if (project.Learned.Count > 0)
+                {
+                    <h2>What I learned</h2>
+                    <ul class="bullets">
+                        @foreach (var lesson in project.Learned)
+                        {
+                            <li>@lesson</li>
+                        }
+                    </ul>
+                }
+            </div>
+
+            <aside class="project-aside" aria-label="Project details">
+                <h2>Built with</h2>
+                <ul class="chips">
+                    @foreach (var tech in project.Tech)
+                    {
+                        <li><a class="chip" asp-page="/Projects/Index" asp-route-tag="@tech">@tech</a></li>
+                    }
+                </ul>
+
+                <h2>Links</h2>
+                <ul class="link-list">
+                    @if (project.LiveUrl is not null)
+                    {
+                        <li><a href="@project.LiveUrl" target="_blank" rel="noopener">Live site ↗</a></li>
+                    }
+                    @if (project.SourceUrl is not null)
+                    {
+                        <li><a href="@project.SourceUrl" target="_blank" rel="noopener">Source code ↗</a></li>
+                    }
+                    <li><a asp-page="/Projects/Index">All projects →</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <nav class="pager" aria-label="More projects">
+            @if (Model.Previous is not null)
+            {
+                <a class="pager__link" asp-page="/Projects/Details" asp-route-slug="@Model.Previous.Slug">
+                    <span class="pager__label">← Previous</span>
+                    <span class="pager__title">@Model.Previous.Title</span>
+                </a>
+            }
+            @if (Model.Next is not null)
+            {
+                <a class="pager__link pager__link--next" asp-page="/Projects/Details" asp-route-slug="@Model.Next.Slug">
+                    <span class="pager__label">Next →</span>
+                    <span class="pager__title">@Model.Next.Title</span>
+                </a>
+            }
+        </nav>
+    </div>
+</article>

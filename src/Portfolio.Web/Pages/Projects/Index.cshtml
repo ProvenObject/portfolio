@@ -1,0 +1,54 @@
+@page
+@model Portfolio.Web.Pages.Projects.IndexModel
+@{
+    ViewData["Title"] = "Projects";
+    ViewData["Description"] = $"Projects by {Model.Profile.Name}, from first console apps to live websites. Filter them by technology.";
+}
+
+<section class="page-head">
+    <div class="container">
+        <a class="back-link" asp-page="/Index">← Home</a>
+        <h1>Projects</h1>
+        <p class="page-head__lead">Everything I've built so far, from first console apps to live websites. Pick a technology to filter the list.</p>
+
+        @* Each filter is a normal link (/projects?tag=C%23), so it works without JavaScript and can be shared *@
+        <nav class="chips filters" aria-label="Filter projects by technology">
+            <a class="chip @(Model.Tag is null ? "is-active" : "")" asp-page="/Projects/Index"
+               aria-current="@(Model.Tag is null ? "true" : null)">All</a>
+            @foreach (var tech in Model.AllTech)
+            {
+                <a class="chip @(Model.IsSelected(tech) ? "is-active" : "")" asp-page="/Projects/Index" asp-route-tag="@tech"
+                   aria-current="@(Model.IsSelected(tech) ? "true" : null)">@tech</a>
+            }
+        </nav>
+    </div>
+</section>
+
+<section class="page-body">
+    <div class="container">
+        @if (Model.Projects.Count == 0)
+        {
+            <p class="empty-state">
+                No projects use <strong>@Model.Tag</strong> yet.
+                <a asp-page="/Projects/Index">Show all projects</a>
+            </p>
+        }
+        else
+        {
+            @if (Model.Tag is not null)
+            {
+                <p class="filter-status">
+                    @Model.Projects.Count @(Model.Projects.Count == 1 ? "project uses" : "projects use") <strong>@Model.Tag</strong>.
+                    <a asp-page="/Projects/Index">Show all</a>
+                </p>
+            }
+
+            <div class="project-grid">
+                @foreach (var project in Model.Projects)
+                {
+                    <partial name="_ProjectCard" model="project" />
+                }
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,157 @@
+@page
+@model CvModel
+@{
+    // Everything here comes from Data/profile.json and Data/projects.json.
+    // To refresh the downloadable PDF after editing them, run tools/export-cv.ps1 (see README.md).
+    var profile = Model.Profile;
+    ViewData["Title"] = "CV";
+    ViewData["Description"] = $"The CV of {profile.Name}, {profile.Role}.";
+    var cvLink = profile.CvUrl is null ? null : Url.Content("~/" + profile.CvUrl);
+}
+
+<div class="container cv-page">
+    @* The buttons aren't printed: "no-print" hides them (site.css, section 17) *@
+    <div class="cv-page__bar no-print">
+        <a class="back-link" asp-page="/Index">← Home</a>
+        <div class="actions">
+            @if (cvLink is not null)
+            {
+                <a class="btn btn--primary" href="@cvLink" download="@profile.CvDownloadName">Download PDF</a>
+            }
+            <button class="btn" type="button" data-print>Print</button>
+        </div>
+    </div>
+
+    <article class="cv">
+        <header class="cv__header">
+            <h1 class="cv__name">@profile.Name</h1>
+            <p class="cv__role">@profile.Role</p>
+            <p class="cv__contact">
+                <a href="mailto:@profile.Email">@profile.Email</a>
+                @if (profile.Website is not null)
+                {
+                    <a href="@profile.Website">@CvModel.ShortUrl(profile.Website)</a>
+                }
+                @foreach (var social in profile.Socials)
+                {
+                    <a href="@social.Url">@CvModel.ShortUrl(social.Url)</a>
+                }
+            </p>
+        </header>
+
+        @if (!string.IsNullOrEmpty(profile.Cv.Summary))
+        {
+            <section class="cv__section">
+                <h2>Profile</h2>
+                <p>@profile.Cv.Summary</p>
+            </section>
+        }
+
+        @if (profile.Experience.Count > 0)
+        {
+            <section class="cv__section">
+                <h2>Experience</h2>
+                @foreach (var job in profile.Experience)
+                {
+                    <div class="cv__entry">
+                        <div class="cv__entry-head">
+                            <h3>@job.Title <span>· @job.Organisation</span></h3>
+                            <p class="cv__period">@job.Period</p>
+                        </div>
+                        <ul class="bullets">
+                            @foreach (var point in job.Points)
+                            {
+                                <li>@point</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </section>
+        }
+
+        @if (Model.Projects.Count > 0)
+        {
+            <section class="cv__section">
+                <h2>Selected projects</h2>
+                @foreach (var project in Model.Projects)
+                {
+                    <div class="cv__entry">
+                        <div class="cv__entry-head">
+                            <h3>
+                                @project.Title
+                                @if (project.Role is not null)
+                                {
+                                    <span>· @project.Role</span>
+                                }
+                            </h3>
+                            @if (project.Year is not null)
+                            {
+                                <p class="cv__period">@project.Year</p>
+                            }
+                        </div>
+                        <p>@project.Summary</p>
+                        <p class="cv__meta">
+                            @string.Join(" · ", project.Tech)
+                            @if (project.LiveUrl is not null)
+                            {
+                                <text>· <a href="@project.LiveUrl">@CvModel.ShortUrl(project.LiveUrl)</a></text>
+                            }
+                        </p>
+                    </div>
+                }
+            </section>
+        }
+
+        @if (profile.Education.Count > 0)
+        {
+            <section class="cv__section">
+                <h2>Education</h2>
+                @foreach (var study in profile.Education)
+                {
+                    <div class="cv__entry">
+                        <div class="cv__entry-head">
+                            <h3>@study.Title <span>· @study.Organisation</span></h3>
+                            <p class="cv__period">@study.Period</p>
+                        </div>
+                        @if (study.Points.Count > 0)
+                        {
+                            <ul class="bullets">
+                                @foreach (var point in study.Points)
+                                {
+                                    <li>@point</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                }
+            </section>
+        }
+
+        @if (profile.Skills.Count > 0)
+        {
+            <section class="cv__section">
+                <h2>Skills</h2>
+                <dl class="cv__skills">
+                    @foreach (var group in profile.Skills)
+                    {
+                        <dt>@group.Title</dt>
+                        <dd>@string.Join(", ", group.Items)</dd>
+                    }
+                </dl>
+            </section>
+        }
+
+        @if (profile.Cv.Extras.Count > 0)
+        {
+            <section class="cv__section">
+                <h2>Other</h2>
+                <ul class="bullets">
+                    @foreach (var extra in profile.Cv.Extras)
+                    {
+                        <li>@extra</li>
+                    }
+                </ul>
+            </section>
+        }
+    </article>
+</div>

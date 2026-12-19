@@ -1,0 +1,92 @@
+﻿@*
+    _Layout.cshtml: the frame around every page (head, header, footer).
+    Each page's own content is inserted where @RenderBody() is.
+
+    Pages can set these in their @{ } block:
+      ViewData["Title"]       → browser tab title (leave it out on the home page)
+      ViewData["Description"] → text Google shows in search results
+*@
+@inject ContentService Content
+@{
+    var profile = Content.Profile;
+    var pageTitle = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrEmpty(pageTitle)
+        ? $"{profile.Name} · {profile.Role}"
+        : $"{pageTitle} · {profile.Name}";
+    var description = ViewData["Description"] as string ?? profile.SeoDescription;
+
+    // Full address of this site and page, e.g. https://tokelomashiane.com/projects
+    var baseUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.PathBase}";
+    var pageUrl = baseUrl + Context.Request.Path;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@pageUrl" />
+
+    @* The site has a light and a dark look, and follows the visitor's device setting *@
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)" />
+
+    @* Preview card when the link is shared on LinkedIn, WhatsApp, X and so on *@
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@profile.Name" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:image" content="@baseUrl/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <link rel="manifest" href="~/site.webmanifest" />
+
+    @* One stylesheet and no web fonts: the site uses fonts already on the visitor's device, so it loads fast *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" asp-page="/Index">@profile.Name</a>
+
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a asp-page="/Index" asp-fragment="work">Work</a></li>
+                    <li><a asp-page="/Index" asp-fragment="about">About</a></li>
+                    <li><a asp-page="/Index" asp-fragment="experience">Experience</a></li>
+                    <li><a asp-page="/Index" asp-fragment="contact">Contact</a></li>
+                    <li><a class="site-nav__cv" asp-page="/Cv">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© @DateTime.Now.Year @profile.Name</p>
+            <p>
+                Built with C# and ASP.NET Core.
+                <a href="https://github.com/ProvenObject/portfolio" target="_blank" rel="noopener">Source code on GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

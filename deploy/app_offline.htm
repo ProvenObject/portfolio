@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Reload every 30 seconds, so visitors land on the new version by themselves. -->
+    <meta http-equiv="refresh" content="30" />
+    <meta name="robots" content="noindex" />
+    <title>Back in a minute · Tokelo Mashiane</title>
+    <!--
+        app_offline.htm: the "back in a minute" page for updates.
+
+        How to use it (full guide in docs/DEPLOYMENT.md):
+          1. Upload this file to the site's root folder on the server.
+             IIS stops the app and shows this page to every visitor.
+          2. Upload the new files from the publish folder.
+          3. Delete this file from the server. The app starts again on the next visit.
+
+        Keep it here in the deploy folder. Never copy it into src/Portfolio.Web.
+        Everything is inline (no external CSS, fonts or images) because the app,
+        and every file it serves, is switched off while this page shows.
+        The colours match wwwroot/css/site.css.
+    -->
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f6f2ea;
+            --text: #2b2620;
+            --muted: #675d52;
+            --accent: #a5482a;
+            --on-accent: #fffaf4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1b1815;
+                --text: #ede6da;
+                --muted: #b2a798;
+                --accent: #e0916b;
+                --on-accent: #1b1815;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+
+        html, body { height: 100%; }
+
+        body {
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        main { max-width: 32rem; }
+
+        /* The "T" square, the same as the site's icon */
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 28px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: var(--on-accent);
+            font: 700 32px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        }
+
+        h1 {
+            font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+            font-size: clamp(2rem, 8vw, 2.75rem);
+            line-height: 1.15;
+        }
+
+        p {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            margin-top: 36px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="mark" aria-hidden="true">T</div>
+        <h1>Back in a minute</h1>
+        <p>I'm putting a new version of this site online. This page will refresh by itself.</p>
+        <p class="signature">Tokelo Mashiane · Junior .NET Developer</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "lawforce-protection-services",
+    "title": "Lawforce Protection Services",
+    "summary": "The live website for a PSIRA-registered security company and training centre, with secure admin access, plus an online system for student registrations.",
+    "description": [
+      "Lawforce Protection Services is a private security company and security training centre. I built their website to present their security services, PSIRA-accredited training courses and contact details in a clean, responsive layout.",
+      "Alongside the public site, I built the online system the training centre uses to capture, store, update and retrieve student registration records. I maintain both as part of my part-time IT role."
+    ],
+    "highlights": [
+      "Responsive public site: services, training, blog and contact pages",
+      "Secure administrator access for managing the site",
+      "Online student-registration records, stored in SQL Server",
+      "Deployed and maintained on Windows hosting"
+    ],
+    "learned": [
+      "Building for a real client: deadlines, feedback and changing requirements",
+      "Storing and retrieving records with SQL Server from an ASP.NET Core app",
+      "Deploying a .NET site and keeping it running in production"
+    ],
+    "tech": [ "C#", "ASP.NET Core", ".NET", "SQL Server" ],
+    "status": "Live",
+    "role": "Solo developer · part-time role",
+    "year": 2025,
+    "featured": true,
+    "image": "img/projects/lawforce.jpg",
+    "liveUrl": "https://lawforceps.co.za/"
+  },
+  {
+    "slug": "thuso-ai",
+    "title": "Thušo AI",
+    "summary": "An AI assistant that helps people, especially persons with disabilities, find the government services they need and service points they can reach in Limpopo.",
+    "description": [
+      "Visitors describe their situation in plain language, for example \"My ID was stolen and I use a wheelchair\". The assistant, powered by Google Gemini, works out which government service they need and which accessibility requirements matter, then recommends suitable service points with directions.",
+      "Thušo AI started as our team's entry for the Limpopo Co-Design / Create Challenge 2026. We first planned to build it in Java, then switched to JavaScript with Node.js and Express. Most of the team was new to Git and GitHub, so teammates sent me their parts, and I wrote most of the code and brought everything together into one working app.",
+      "I built it with a lot of help from AI tools, mainly ChatGPT and GitHub Copilot."
+    ],
+    "highlights": [
+      "Plain-language assistant powered by the Google Gemini API",
+      "Search for services such as Home Affairs, SASSA, health and municipal services",
+      "Service points across Limpopo with Google Maps directions",
+      "Accessibility details for each location, clearly marked when not yet verified",
+      "Mobile-friendly interface with voice input"
+    ],
+    "learned": [
+      "Bringing a team's work together into one codebase when most of the team is new to Git",
+      "Calling an AI model from a Node.js and Express backend",
+      "Building quickly with AI tools, and checking that what they produce actually works",
+      "Designing for accessibility from the start, not as an afterthought"
+    ],
+    "tech": [ "JavaScript", "Node.js", "Express", "Google Gemini", "HTML & CSS" ],
+    "status": "Live",
+    "role": "Lead developer · hackathon team",
+    "year": 2026,
+    "featured": true,
+    "image": "img/projects/thuso-ai.jpg",
+    "liveUrl": "https://thuso-ai.onrender.com/",
+    "sourceUrl": "https://github.com/ProvenObject/thuso-ai"
+  },
+  {
+    "slug": "smart-pantry-manager",
+    "title": "Smart Pantry Manager",
+    "summary": "An Android app that tracks the ingredients you already have and only suggests recipes you can actually make with them, to cut down on food waste.",
+    "description": [
+      "Built for my Mobile App Development module. You add what's in your pantry (with quantities, units and expiry dates) and the app checks its recipe book for meals you can make right now, using only what you have.",
+      "Matching is strict on purpose: it checks quantities as well as ingredients, converts compatible units (kg and g, L and ml) and handles singular and plural names."
+    ],
+    "highlights": [
+      "Add, edit and delete pantry ingredients with quantity, unit and expiry date",
+      "Local SQLite database with pantry_items, recipes and recipe_ingredients tables",
+      "18 built-in recipes with strict availability and quantity matching",
+      "Unit conversion and singular/plural ingredient matching",
+      "RecyclerView lists, input validation and clear 'no match' feedback"
+    ],
+    "learned": [
+      "Designing a small relational database for a mobile app",
+      "Writing matching logic that copes with units and quantities",
+      "Building Android screens with RecyclerView and SharedPreferences"
+    ],
+    "tech": [ "Java", "Android", "SQLite" ],
+    "status": "Complete",
+    "role": "Solo project · university module",
+    "year": 2026,
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/Smart-Pantry-Manager"
+  },
+  {
+    "slug": "student-management-system",
+    "title": "Student Management System",
+    "summary": "A C# console app for managing student records (add, view, search, update and delete) with JSON persistence and LINQ-powered reports.",
+    "description": [
+      "A console application for keeping track of students and their marks. Records are saved to a JSON file, so nothing is lost when the app closes.",
+      "The report screen uses LINQ to work out class statistics: pass and fail counts, the class average, the highest and lowest averages, and a ranking of every student."
+    ],
+    "highlights": [
+      "Full CRUD: add, view, search, update and delete students",
+      "Unique student ID validation and reusable input helpers",
+      "LINQ reports: pass/fail, class average, highest and lowest, rankings",
+      "Saves and loads data automatically from students.json"
+    ],
+    "learned": [
+      "Splitting code into classes with clear jobs: model, data service, report service",
+      "Querying collections with LINQ: Where, Average, OrderByDescending",
+      "Saving and loading objects as JSON"
+    ],
+    "tech": [ "C#", ".NET", "LINQ", "JSON" ],
+    "status": "Complete",
+    "role": "Solo project",
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/Student-Management-System"
+  },
+  {
+    "slug": "tetris",
+    "title": "Tetris in Java Swing",
+    "summary": "A complete Tetris game built from scratch in pure Java Swing, with rotation, hard drops, line clearing, scoring, levels, pause and restart.",
+    "description": [
+      "I rebuilt this game step by step, focusing on understanding every part of the code instead of just following a tutorial.",
+      "The game keeps its data (the board) separate from the drawing code, checks for collisions before every move, and runs on a simple game loop."
+    ],
+    "highlights": [
+      "All 7 classic tetrominoes with rotation",
+      "Soft drop and hard drop",
+      "Line clearing with classic scoring, levels and increasing speed",
+      "Next-piece preview, pause, game over and restart",
+      "Side panel showing score, level and lines"
+    ],
+    "learned": [
+      "Separating game data from rendering",
+      "Building a game loop with javax.swing.Timer",
+      "Collision detection and managing game state"
+    ],
+    "tech": [ "Java", "Swing" ],
+    "status": "Complete",
+    "role": "Solo project",
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/Tetris-game"
+  },
+  {
+    "slug": "portfolio-site",
+    "title": "This portfolio",
+    "summary": "The site you're on: ASP.NET Core Razor Pages on .NET 10, with content in JSON files, a small C# API behind the terminal and a CV page that saves to PDF.",
+    "description": [
+      "I wanted my portfolio to be a C# project itself, something I keep improving as I learn. Pages are built with Razor Pages, my profile and projects live in two JSON files, and the terminal on the home page sends commands to a minimal API written in C#.",
+      "The design is deliberately simple and quick to load: no frameworks, no web fonts and very little JavaScript. I built it with an AI pair programmer, and I'm working through every part of it so I can maintain it myself."
+    ],
+    "highlights": [
+      "Razor Pages with a shared layout and partial views",
+      "Content loaded from JSON with System.Text.Json and checked at start-up",
+      "Interactive terminal backed by a minimal API endpoint",
+      "Printable CV page built from the same content as the site",
+      "Sitemap, robots.txt, custom error pages and security headers",
+      "Unit and integration tests with xUnit"
+    ],
+    "learned": [
+      "How an ASP.NET Core app fits together: services, middleware and pages",
+      "Dependency injection and minimal APIs",
+      "Writing tests that protect the site when I change things"
+    ],
+    "tech": [ "C#", "ASP.NET Core", ".NET", "Razor Pages", "xUnit", "JavaScript", "HTML & CSS" ],
+    "status": "InProgress",
+    "role": "Solo project",
+    "year": 2026,
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/portfolio"
+  },
+  {
+    "slug": "grade-calculator",
+    "title": "Grade Calculator",
+    "summary": "A Java console app that works out a student's average, letter grade and pass or fail. One of my first projects for practising the fundamentals.",
+    "description": [
+      "A small console program that asks for a student's name and marks, then prints a report with their average percentage, letter grade and whether they passed.",
+      "It was built to practise the basics: variables, user input with Scanner, if/else logic and formatted output. I plan to add input validation, more subjects and saving reports to a file."
+    ],
+    "highlights": [
+      "Reads marks from the console with Scanner",
+      "Calculates the average and assigns a letter grade (A to F)",
+      "Prints a formatted pass/fail report"
+    ],
+    "learned": [
+      "Core Java syntax: variables, types and conditionals",
+      "Reading and validating user input"
+    ],
+    "tech": [ "Java" ],
+    "status": "Complete",
+    "role": "Learning project",
+    "featured": false,
+    "sourceUrl": "https://github.com/ProvenObject/grade-calculator"
+  },
+  {
+    "slug": "first-spring-boot",
+    "title": "Hello Spring Boot",
+    "summary": "My first Spring Boot application: a small web API with a GET /hello endpoint that returns a greeting.",
+    "description": [
+      "A first step into Java web development. The goal was to understand how a Spring Boot project is structured, how Maven builds it, and how a controller maps a URL to code."
+    ],
+    "highlights": [
+      "GET /hello endpoint returning a greeting",
+      "Maven wrapper so it builds anywhere"
+    ],
+    "learned": [
+      "How Spring Boot projects are laid out",
+      "Mapping HTTP requests to controller methods"
+    ],
+    "tech": [ "Java", "Spring Boot", "Maven" ],
+    "status": "Complete",
+    "role": "Learning project",
+    "featured": false,
+    "sourceUrl": "https://github.com/ProvenObject/first-spring-boot"
+  }
+]

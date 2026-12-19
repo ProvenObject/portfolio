@@ -1,0 +1,204 @@
+﻿@page
+@model IndexModel
+@{
+    // The home page uses the default title from _Layout.cshtml, so no ViewData["Title"] here.
+    var profile = Model.Profile;
+    var cvLink = profile.CvUrl is null ? null : Url.Content("~/" + profile.CvUrl);
+}
+
+@* ======================= INTRO ======================= *@
+<section class="intro" aria-labelledby="intro-title">
+    <div class="container intro__inner @(profile.Photo is not null ? "intro__inner--photo" : "")">
+        <div>
+            @if (!string.IsNullOrEmpty(profile.Availability))
+            {
+                <p class="intro__status"><span class="dot" aria-hidden="true"></span>@profile.Availability</p>
+            }
+
+            <h1 id="intro-title" class="intro__name">@profile.Name</h1>
+            <p class="intro__role">@profile.Role</p>
+            <p class="intro__lead">@profile.Headline</p>
+
+            <div class="actions">
+                <a class="btn btn--primary" href="#work">See my work</a>
+                @if (cvLink is not null)
+                {
+                    <a class="btn" href="@cvLink" download="@profile.CvDownloadName">Download CV</a>
+                }
+            </div>
+
+            <ul class="intro__links">
+                @foreach (var social in profile.Socials)
+                {
+                    <li><a href="@social.Url" target="_blank" rel="noopener">@social.Label</a></li>
+                }
+                <li><a href="mailto:@profile.Email">Email</a></li>
+            </ul>
+        </div>
+
+        @if (profile.Photo is not null)
+        {
+            <img class="intro__photo" src="@Url.Content("~/" + profile.Photo)" alt="Photo of @profile.Name" width="600" height="600" />
+        }
+    </div>
+</section>
+
+@* ======================= WORK ======================= *@
+<section id="work" class="section" aria-labelledby="work-title">
+    <div class="container">
+        <div class="section-head">
+            <h2 id="work-title">Selected work</h2>
+            <a class="link-arrow" asp-page="/Projects/Index">All @Model.ProjectCount projects →</a>
+        </div>
+
+        <div class="project-grid">
+            @foreach (var project in Model.FeaturedProjects)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+    </div>
+</section>
+
+@* ======================= ABOUT ======================= *@
+<section id="about" class="section" aria-labelledby="about-title">
+    <div class="container about">
+        <div class="prose">
+            <h2 id="about-title">About me</h2>
+
+            @foreach (var paragraph in profile.About)
+            {
+                <p>@paragraph</p>
+            }
+
+            @if (!string.IsNullOrEmpty(profile.AiNote))
+            {
+                <p class="note"><strong>How I use AI:</strong> @profile.AiNote</p>
+            }
+        </div>
+
+        <div class="about__side">
+            <h3 class="subhead">Skills</h3>
+            <dl class="skills">
+                @foreach (var group in profile.Skills)
+                {
+                    <div>
+                        <dt>@group.Title</dt>
+                        <dd>@string.Join(", ", group.Items)</dd>
+                    </div>
+                }
+            </dl>
+
+            @if (profile.Learning.Count > 0)
+            {
+                <div class="about__learning">
+                    <h3 class="subhead">Currently learning</h3>
+                    <ul class="bullets">
+                        @foreach (var item in profile.Learning)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@* ======================= EXPERIENCE & EDUCATION ======================= *@
+<section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="container history">
+        <div>
+            <h2 id="experience-title">Experience</h2>
+            <ol class="timeline">
+                @foreach (var job in profile.Experience)
+                {
+                    <partial name="_TimelineEntry" model="job" />
+                }
+            </ol>
+        </div>
+
+        <div>
+            <h2>Education</h2>
+            <ol class="timeline">
+                @foreach (var study in profile.Education)
+                {
+                    <partial name="_TimelineEntry" model="study" />
+                }
+            </ol>
+        </div>
+    </div>
+</section>
+
+@* ======================= TERMINAL ======================= *@
+@* The look is in site.css (section 11), typing and printing in wwwroot/js/terminal.js,
+   and the commands themselves in Services/TerminalService.cs. *@
+<section id="terminal" class="section section--terminal" aria-labelledby="terminal-title">
+    <div class="container terminal-section">
+        <div>
+            <h2 id="terminal-title">Prefer the command line?</h2>
+            <p class="section-intro">Type <code>help</code> and press Enter. Every command is answered by C# code running on the server.</p>
+
+            <div class="chips" aria-label="Quick commands">
+                @foreach (var command in new[] { "help", "whoami", "projects", "skills", "contact" })
+                {
+                    <button class="chip chip--command" type="button" data-terminal-run="@command">@command</button>
+                }
+            </div>
+        </div>
+
+        <div class="terminal" data-terminal data-endpoint="@Url.Content("~/api/terminal")"
+             data-commands="@Model.TerminalCommands" data-prompt="guest@tokelo:~$">
+            <div class="terminal__bar" aria-hidden="true">guest@tokelo: ~</div>
+
+            <div class="terminal__screen" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0" data-terminal-screen>
+<pre class="terminal__banner" aria-hidden="true">████████╗ ██████╗ ██╗  ██╗███████╗██╗      ██████╗
+╚══██╔══╝██╔═══██╗██║ ██╔╝██╔════╝██║     ██╔═══██╗
+   ██║   ██║   ██║█████╔╝ █████╗  ██║     ██║   ██║
+   ██║   ██║   ██║██╔═██╗ ██╔══╝  ██║     ██║   ██║
+   ██║   ╚██████╔╝██║  ██╗███████╗███████╗╚██████╔╝
+   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝ ╚═════╝ </pre>
+                <p class="t-line t-line--muted">Welcome. Type 'help' to see the commands.</p>
+            </div>
+
+            <form class="terminal__prompt" autocomplete="off" data-terminal-form>
+                <label class="terminal__ps1" for="terminal-input">guest@tokelo:~$</label>
+                <input id="terminal-input" class="terminal__input" name="input" type="text"
+                       maxlength="@TerminalService.MaxInputLength" spellcheck="false" autocapitalize="off"
+                       autocomplete="off" enterkeyhint="send" placeholder="type a command" data-terminal-input />
+            </form>
+        </div>
+
+        <noscript><p>The terminal needs JavaScript, but everything it knows is also on this page.</p></noscript>
+    </div>
+</section>
+
+@* ======================= CONTACT ======================= *@
+<section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+        <div class="contact">
+            <h2 id="contact-title">Get in touch</h2>
+            <p class="contact__blurb">@profile.ContactBlurb</p>
+
+            <p class="contact__email">
+                <a href="mailto:@profile.Email">@profile.Email</a>
+                <button class="btn btn--small" type="button" data-copy="@profile.Email">Copy</button>
+            </p>
+
+            <ul class="contact__links">
+                @foreach (var social in profile.Socials)
+                {
+                    <li><a href="@social.Url" target="_blank" rel="noopener">@social.Label ↗</a></li>
+                }
+                @if (cvLink is not null)
+                {
+                    <li><a href="@cvLink" download="@profile.CvDownloadName">Download CV</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/terminal.js" asp-append-version="true" defer></script>
+}

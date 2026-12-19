@@ -1,0 +1,26 @@
+# Try the site's API without a browser.
+# In Visual Studio (or VS Code with the "REST Client" extension), start the site,
+# then click "Send request" above any request below.
+
+@host = http://localhost:5188
+
+### Ask the terminal for help
+POST {{host}}/api/terminal
+Content-Type: application/json
+
+{ "input": "help" }
+
+### Details for project number 1
+POST {{host}}/api/terminal
+Content-Type: application/json
+
+{ "input": "project 1" }
+
+### A command that doesn't exist
+POST {{host}}/api/terminal
+Content-Type: application/json
+
+{ "input": "make-coffee" }
+
+### The sitemap search engines read
+GET {{host}}/sitemap.xml

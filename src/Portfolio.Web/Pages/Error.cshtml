@@ -1,0 +1,22 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="status-page">
+    <div class="container">
+        <p class="status-page__code">Error 500</p>
+        <h1>Something went wrong</h1>
+        <p class="status-page__text">Sorry, this page didn't load properly. Please try again in a moment.</p>
+
+        <div class="actions">
+            <a class="btn btn--primary" asp-page="/Index">Back to home</a>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.RequestId))
+        {
+            <p class="status-page__hint">If you let me know about this, please include this code: <code>@Model.RequestId</code></p>
+        }
+    </div>
+</section>

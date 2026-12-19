@@ -1,0 +1,53 @@
+@*
+    _ProjectCard.cshtml: one project card. Used on the home page and on /projects.
+    Usage: <partial name="_ProjectCard" model="project" />
+
+    The whole card is clickable: the title link stretches over it
+    (see ".card__title a::after" in wwwroot/css/site.css).
+*@
+@model Project
+
+<article class="card">
+    <div class="card__media">
+        @if (Model.Image is not null)
+        {
+            <img src="@Url.Content("~/" + Model.Image)" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+        }
+        else
+        {
+            @* No screenshot yet: a plain cover with the project's initials. The colour rotates through four. *@
+            <span class="cover cover--@Model.CoverColour" aria-hidden="true">@Model.Initials</span>
+        }
+    </div>
+
+    <div class="card__body">
+        <p class="card__meta">
+            <span class="status @Model.Status.CssClass()">@Model.Status.Label()</span>
+            @if (Model.Year is not null)
+            {
+                <span>@Model.Year</span>
+            }
+        </p>
+
+        <h3 class="card__title">
+            <a asp-page="/Projects/Details" asp-route-slug="@Model.Slug">@Model.Title</a>
+        </h3>
+
+        <p class="card__summary">@Model.Summary</p>
+        <p class="card__tech">@string.Join(" · ", Model.Tech)</p>
+
+        @if (Model.LiveUrl is not null || Model.SourceUrl is not null)
+        {
+            <p class="card__links">
+                @if (Model.LiveUrl is not null)
+                {
+                    <a href="@Model.LiveUrl" target="_blank" rel="noopener">Live site ↗</a>
+                }
+                @if (Model.SourceUrl is not null)
+                {
+                    <a href="@Model.SourceUrl" target="_blank" rel="noopener">Code ↗</a>
+                }
+            </p>
+        }
+    </div>
+</article>
