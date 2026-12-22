@@ -2,6 +2,8 @@
 
 This guide takes you through the code of this site one part at a time, so you can change it with confidence and use it to practise C#. After that come two projects to build yourself: a personal page, and a "now playing" card that uses the Spotify API.
 
+New to all of this? Read [How this site works](how-this-site-works.pdf) first. It explains the whole site from the ground up, for complete beginners, with questions to check yourself and step-by-step recipes. This guide then goes further, with more exercises and the two projects.
+
 ## How to use this guide
 
 - **Read it in order the first time.** Parts 1 to 8 explain the site. Parts 9 and 10 are projects.

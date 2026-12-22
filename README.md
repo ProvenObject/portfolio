@@ -84,6 +84,7 @@ Portfolio/
 ├── tests/Portfolio.Web.Tests/      xUnit tests
 ├── tools/
 │   ├── export-cv.ps1               Saves the CV pages as the downloadable PDFs
+│   ├── export-guide.ps1            Saves the beginner's guide (docs/how-this-site-works.html) as a PDF
 │   ├── make-images.ps1             Draws the icons and the social preview image
 │   └── make-scene.ps1              Draws the picture at the top of the home page
 ├── deploy/app_offline.htm          "Back in a minute" page for FTP updates
@@ -91,7 +92,13 @@ Portfolio/
 └── publish.ps1                     Tests and builds the site into publish/, ready for FTP
 ```
 
-Learning the code? [docs/STUDY-GUIDE.md](docs/STUDY-GUIDE.md) walks through it part by part, with exercises, and has two projects to build: a personal page and a Spotify "now playing" card.
+Learning the code? Start with [docs/how-this-site-works.pdf](docs/how-this-site-works.pdf), a beginner's guide to everything in this project: how the web works, the C# it uses, every page, the tests, publishing, Git and how to talk about the site in an interview. Then [docs/STUDY-GUIDE.md](docs/STUDY-GUIDE.md) walks through the code part by part, with exercises, and has two projects to build: a personal page and a Spotify "now playing" card.
+
+The guide's source is `docs/how-this-site-works.html`. After editing it, make the PDF again:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\export-guide.ps1
+```
 
 ## Everyday changes
 
