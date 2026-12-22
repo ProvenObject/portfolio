@@ -41,6 +41,10 @@
             <img class="intro__photo" src="@Url.Content("~/" + profile.Photo)" alt="Photo of @profile.Name" width="600" height="600" />
         }
     </div>
+
+    @* The picture behind the intro: misty mountains over a lake, drawn for this site (tools/make-scene.ps1).
+       alt="" because it's decoration. It switches between day and night by itself (see the file). *@
+    <img class="intro__scene" src="~/img/scene.svg" alt="" width="1600" height="900" fetchpriority="high" />
 </section>
 
 @* ======================= WORK ======================= *@
@@ -57,6 +61,9 @@
                 <partial name="_ProjectCard" model="project" />
             }
         </div>
+
+        @* A nod to a favourite meme. The terminal knows it too: type "honest". *@
+        <p class="honest-work">It ain't much, but it's honest work.</p>
     </div>
 </section>
 
@@ -193,6 +200,11 @@
                 @if (cvLink is not null)
                 {
                     <li><a href="@cvLink" download="@profile.CvDownloadName">Download CV</a></li>
+                }
+                @* The other versions of the CV, e.g. "IT support CV" (profile.json, "cv" → "versions") *@
+                @foreach (var version in profile.Cv.Versions.Where(version => version.PdfUrl is not null))
+                {
+                    <li><a href="@Url.Content("~/" + version.PdfUrl)" download="@profile.CvDownloadName">@version.Label CV</a></li>
                 }
             </ul>
         </div>

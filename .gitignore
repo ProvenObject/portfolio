@@ -483,3 +483,7 @@ $RECYCLE.BIN/
 
 # Claude Code local files (machine-specific, keep them out of the public repo)
 .claude/
+
+# Settings with passwords for the live site (see docs/STUDY-GUIDE.md, part 10).
+# Create this file on the server only, and never commit it.
+appsettings.Production.json

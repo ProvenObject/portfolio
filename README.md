@@ -2,7 +2,7 @@
 
 My personal portfolio, built with **C# and ASP.NET Core Razor Pages on .NET 10**.
 
-It's a simple site on purpose: warm, quiet colours, readable text and fast pages. It follows your device's light or dark setting. There's also a small terminal you can type commands into, answered by a C# API.
+It's a simple site on purpose: calm blue colours, readable text and fast pages. It follows your device's light or dark setting, and so does the picture at the top of the home page, a misty landscape drawn for this site. There's also a small terminal you can type commands into, answered by a C# API.
 
 **Live site:** [tokelomashiane.com](https://tokelomashiane.com)
 
@@ -10,11 +10,12 @@ It's a simple site on purpose: warm, quiet colours, readable text and fast pages
 
 - **Home page** with an introduction, selected work, about and skills, experience and education, the terminal and contact details.
 - **Projects page** with a tech filter (`/projects?tag=Java`) and a write-up page for every project (`/projects/{slug}`).
-- **CV page** (`/cv`) built from the same content as the rest of the site, plus a downloadable PDF made from that page.
+- **CV page** (`/cv`) built from the same content as the rest of the site, with a second version for IT support jobs (`/cv/it-support`) and a downloadable PDF of each.
 - **Interactive terminal.** Type `help`. The browser sends each command to `POST /api/terminal` and C# works out the reply.
 - **Content in JSON.** No database: two files hold everything the site shows.
 - **Fast.** One stylesheet, fonts already on the visitor's device (nothing to download) and two small scripts.
 - **Light and dark** colours that follow the visitor's device setting.
+- **Original artwork:** the picture behind the introduction is an SVG drawn by a script in `tools/`, with a day and a night version.
 - **Works on any screen size**, keyboard friendly, and without animations for people who turn on "reduce motion".
 - **SEO basics:** titles, descriptions, canonical links, a social preview image, `/sitemap.xml` and `/robots.txt`.
 - **Custom 404 and error pages**, plus security headers.
@@ -74,20 +75,23 @@ Portfolio/
 │   │   └── TerminalService.cs      The terminal's commands
 │   ├── Pages/                      Razor Pages: .cshtml (HTML) + .cshtml.cs (C#)
 │   │   ├── Index.cshtml            The home page
-│   │   ├── Cv.cshtml               /cv, also the source of the PDF
+│   │   ├── Cv.cshtml               /cv and /cv/{version}, also the source of the PDFs
 │   │   ├── Projects/               /projects and /projects/{slug}
 │   │   ├── Shared/                 Layout and reusable pieces (project card, timeline entry)
 │   │   ├── Status.cshtml           404 and other error codes
 │   │   └── Error.cshtml            Unexpected server errors
-│   └── wwwroot/                    Files sent as they are: css, js, images, icons, the CV PDF
+│   └── wwwroot/                    Files sent as they are: css, js, images, icons, the CV PDFs
 ├── tests/Portfolio.Web.Tests/      xUnit tests
 ├── tools/
-│   ├── export-cv.ps1               Saves /cv as the downloadable PDF
-│   └── make-images.ps1             Draws the icons and the social preview image
+│   ├── export-cv.ps1               Saves the CV pages as the downloadable PDFs
+│   ├── make-images.ps1             Draws the icons and the social preview image
+│   └── make-scene.ps1              Draws the picture at the top of the home page
 ├── deploy/app_offline.htm          "Back in a minute" page for FTP updates
-├── docs/                           Deployment guide (and the old ring logo, in docs/brand)
+├── docs/                           Deployment and study guides (and, in docs/brand, the LinkedIn banners and the old ring logo)
 └── publish.ps1                     Tests and builds the site into publish/, ready for FTP
 ```
+
+Learning the code? [docs/STUDY-GUIDE.md](docs/STUDY-GUIDE.md) walks through it part by part, with exercises, and has two projects to build: a personal page and a Spotify "now playing" card.
 
 ## Everyday changes
 
@@ -97,7 +101,7 @@ The JSON is read once at start-up, so **restart the app after editing it**. With
 
 ### Update your details
 
-`Data/profile.json` holds your name, role, headline, availability line, website, bio (`about`), the AI note, social links, skills, what you're `learning`, experience, education and a few CV-only details (`cv`). Change the text and restart.
+`Data/profile.json` holds your name, role, headline, availability line, website, bio (`about`), the AI note, social links, skills, what you're `learning`, experience, education and the CV-only details, including its other versions (`cv`). Change the text and restart.
 
 To add a photo, save a square picture (at least 600 × 600 pixels) as `wwwroot/img/me.jpg` and set `"photo": "img/me.jpg"`. It appears next to your name at the top of the home page.
 
@@ -142,13 +146,30 @@ The `/cv` page is built from your content:
 - experience, education and skills come from the rest of `profile.json`;
 - the projects are the first four `featured` ones in `projects.json`.
 
-The downloadable PDF is a saved copy of that page. After changing anything on it, make a fresh PDF:
+#### Versions of the CV
+
+`"versions"` inside `"cv"` adds other versions of the CV for other kinds of jobs. There's one for IT support at `/cv/it-support`. Each version has:
+
+| Field | What it does |
+| --- | --- |
+| `slug` | The address: `"it-support"` gives `/cv/it-support`. Lowercase letters, numbers and single dashes. |
+| `label` | Its short name on the CV page and in the Contact section, e.g. `"IT support"`. `"label"` in `"cv"` names the main CV. |
+| `role` | The job title under your name, e.g. `"IT Support Technician"`. |
+| `summary` | Its own profile paragraph. |
+| `skillsFirst` | Skill groups to list first, by title, e.g. `[ "IT support", "Office" ]`. |
+| `pdfUrl` | Where its PDF goes in `wwwroot`. Leave it out for no PDF. |
+
+Everything else (experience, projects, education, the skills themselves) is shared, so you only keep it up to date in one place. The CV page shows a switch between the versions, and the Contact section links every version's PDF.
+
+#### The PDFs
+
+The downloadable PDFs are saved copies of those pages. After changing anything on them, make fresh PDFs:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\export-cv.ps1
 ```
 
-The script starts the site, opens `/cv` in Microsoft Edge without showing a window, saves it as `wwwroot/files/tokelo-mashiane-cv.pdf` (the `cvUrl` in `profile.json`) and stops the site again. Open the PDF to check it, then publish as usual.
+The script starts the site, opens `/cv` in Microsoft Edge without showing a window, saves it as `wwwroot/files/tokelo-mashiane-cv.pdf` (the `cvUrl` in `profile.json`), does the same for every version with a `pdfUrl`, and stops the site again. Open the PDFs to check them, then publish as usual.
 
 The site and its code are public, so keep your ID number, home address and phone numbers off the CV. Your email, website, GitHub and LinkedIn are enough for anyone to reach you.
 
@@ -183,10 +204,19 @@ public void Coffee_brews_a_cup()
 Section 1 of `wwwroot/css/site.css` ("Design tokens") holds the colours, fonts and sizes as CSS variables:
 
 - The light colours are in `:root`, and the dark ones in the `@media (prefers-color-scheme: dark)` block below it. Change a variable in both places.
-- The accent colour is `--accent`: terracotta, `#a5482a` in light mode and `#e0916b` in dark mode.
+- The colours come from blue sci-fi concept art: the light theme is a misty blue-grey day and the dark theme a navy night. The accent colour, `--accent`, is navy `#254473` in light mode and periwinkle `#9fb3e0` in dark mode, and it's kept for links and buttons. The terminal adds a soft cyan and lavender, and moss green marks live projects.
+- The colours are chosen to be easy on the eyes for a long time: no pure white or black, soft contrast and muted colours. Keep to that when you change them.
 - The fonts are lists of fonts already on people's devices: `--font-serif` for headings, `--font-sans` for text and `--font-mono` for the terminal. The browser uses the first one it has.
 
-If you change the page colours, also update `theme-color` in `Pages/Shared/_Layout.cshtml`, the colours in `wwwroot/site.webmanifest`, and the colours at the top of `tools/make-images.ps1`.
+A few other files repeat the colours, because they can't read `site.css`. If you change the colours, update them too:
+
+- `theme-color` in `Pages/Shared/_Layout.cshtml`, and the colours in `wwwroot/site.webmanifest`;
+- the CV's own light colours, in the `.cv` block in section 15 of `site.css`;
+- `deploy/app_offline.htm`;
+- the colours at the top of `tools/make-images.ps1`, and the dark ones in its preview image;
+- `.sky-1` and `.ground` in `wwwroot/img/scene.svg`, which must match `--bg` so the picture fades into the page (see "The picture at the top" below).
+
+Then run `tools/make-images.ps1` and `tools/export-cv.ps1` again, so the icons, the social preview image and the CV PDFs match.
 
 ### Change the terminal banner
 
@@ -194,13 +224,27 @@ The TOKELO in the terminal is plain text inside `<pre class="terminal__banner">`
 
 ### Icons and the social preview image
 
-When someone shares your link on LinkedIn or WhatsApp, those sites show `wwwroot/img/og-image.jpg`: your name, role and website on the site's colours. The tab icon is a terracotta square with a "T".
+When someone shares your link on LinkedIn or WhatsApp, those sites show `wwwroot/img/og-image.jpg`: the night version of the picture at the top of the home page, with your name, role and website on it. The tab icon is a navy square with a "T".
 
-`tools/make-images.ps1` draws all of them, reading your details from `profile.json`. Run it again after changing your name, role or website:
+`tools/make-images.ps1` draws all of them, reading your details from `profile.json`. Microsoft Edge (or Chrome) draws the preview image, the same way it makes the CV PDFs. Run it again after changing your name, role or website:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\make-images.ps1
 ```
+
+It also makes two LinkedIn banners from the same picture, at the size LinkedIn asks for (1584 × 396): `docs/brand/linkedin-banner.png` (night) and `linkedin-banner-day.png`. They aren't part of the site. Upload one on LinkedIn: on your profile, click the pencil on the background photo.
+
+### The picture at the top
+
+`wwwroot/img/scene.svg` is the drawing behind the introduction on the home page: misty mountains over a lake, made for this site. It's an SVG, a text file of shapes, so it's sharp on every screen and only a few KB. The `<style>` block at its top has a day set of colours and a night set, and it switches with the visitor's light or dark setting like the rest of the site.
+
+`tools/make-scene.ps1` draws it. The mountains, trees and stars are random, but the same `-Seed` always gives the same picture (11 is the one on the site). For different mountains and trees:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\make-scene.ps1 -Seed 7
+```
+
+The script replaces `scene.svg`, so if you changed colours in the SVG itself, copy them into the script first. Afterwards, run `tools/make-images.ps1` too, because the social preview image uses the picture.
 
 ## Tests
 
@@ -208,10 +252,10 @@ powershell -ExecutionPolicy Bypass -File .\tools\make-images.ps1
 dotnet test
 ```
 
-- **`ContentServiceTests`** check the real JSON files: the required fields, valid and unique slugs, image and CV files that exist and `https://` links. They also check that mistakes in the JSON are caught.
+- **`ContentServiceTests`** check the real JSON files: the required fields, valid and unique slugs (for projects and CV versions), image and CV files that exist and `https://` links. They also check that mistakes in the JSON are caught.
 - **`TerminalServiceTests`** call `TerminalService.Execute()` directly and check the replies.
-- **`SiteTests`** start the whole site in memory with `WebApplicationFactory` and request real pages: every project page loads, the CV page and PDF work, unknown pages get the custom 404, the terminal API answers and the security headers are sent.
-- **`CvTests`** check the small helper that shortens web addresses on the CV.
+- **`SiteTests`** start the whole site in memory with `WebApplicationFactory` and request real pages: every project page loads, every version of the CV and its PDF work, unknown pages get the custom 404, the terminal API answers and the security headers are sent.
+- **`CvTests`** check the CV page's helpers: shortening web addresses and putting a version's skill groups first.
 
 `publish.ps1` runs them before every build, so a broken site never gets uploaded.
 
@@ -227,7 +271,7 @@ It runs the tests and builds the site into `publish/`. You then upload everythin
 
 ## Practice ideas
 
-Each idea is small, fits this codebase and practises something employers ask about. Write a test for each one.
+Each idea is small, fits this codebase and practises something employers ask about. Write a test for each one. For two bigger projects with step-by-step instructions, a personal page and a Spotify "now playing" card, see the [study guide](docs/STUDY-GUIDE.md).
 
 **Starter**
 

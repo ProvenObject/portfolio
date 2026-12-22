@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Saves the /cv page as the downloadable CV PDF.
+    Saves the /cv page (and its other versions) as the downloadable CV PDFs.
 
 .DESCRIPTION
     1. Starts the site on this computer (http://127.0.0.1:5287).
@@ -8,18 +8,20 @@
        prints it to PDF, just like pressing Ctrl+P and choosing "Save as PDF".
     3. Saves the PDF where "cvUrl" in Data/profile.json points,
        e.g. src/Portfolio.Web/wwwroot/files/tokelo-mashiane-cv.pdf.
+       Does the same for every CV version with a "pdfUrl" (e.g. /cv/it-support).
     4. Stops the site again.
 
     Run it after changing anything that appears on the CV (profile.json or projects.json),
-    then publish and upload the site as usual. Stop the site first if it's running in
-    Visual Studio or "dotnet watch", or the build may fail because its files are in use.
+    then publish and upload the site as usual. It builds the site in Release mode, like
+    publish.ps1, so it works even while the site is running in Visual Studio or
+    "dotnet watch" (those use Debug mode, which keeps its own files locked).
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\tools\export-cv.ps1
 #>
 [CmdletBinding()]
 param(
-    # The port the site uses while the PDF is made. Change it if 5287 is already in use.
+    # The port the site uses while the PDFs are made. Change it if 5287 is already in use.
     [int] $Port = 5287
 )
 
@@ -34,15 +36,25 @@ function Stop-WithError([string] $Message) {
     exit 1
 }
 
-# ------------------------------------------------ 1. Where does the PDF go?
+# ------------------------------------- 1. Which PDFs, and where do they go?
 $json = Get-Content (Join-Path $webRoot 'Data\profile.json') -Raw -Encoding UTF8
 $json = $json -replace '(?m)^\s*//.*$', ''        # ConvertFrom-Json can't read // comments...
 $json = $json -replace ',(\s*[}\]])', '$1'        # ...or a comma before } or ]
-$cvUrl = ($json | ConvertFrom-Json).cvUrl
-if (-not $cvUrl) { Stop-WithError 'profile.json has no "cvUrl". Add one first, e.g. "cvUrl": "files/my-cv.pdf".' }
+$details = $json | ConvertFrom-Json
 
-$pdfPath = Join-Path $webRoot ('wwwroot\' + ($cvUrl -replace '/', '\'))
-New-Item -ItemType Directory -Force (Split-Path $pdfPath -Parent) | Out-Null
+# The main CV, then every version that has a PDF: each is a page and the file to save it in.
+$exports = @()
+if ($details.cvUrl) {
+    $exports += [pscustomobject]@{ Page = '/cv'; File = $details.cvUrl }
+}
+foreach ($version in @($details.cv.versions)) {
+    if ($version.pdfUrl) {
+        $exports += [pscustomobject]@{ Page = "/cv/$($version.slug)"; File = $version.pdfUrl }
+    }
+}
+if ($exports.Count -eq 0) {
+    Stop-WithError 'profile.json has no "cvUrl". Add one first, e.g. "cvUrl": "files/my-cv.pdf".'
+}
 
 # ---------------------------------------------------- 2. Find a browser
 $browser = @(
@@ -66,7 +78,7 @@ $env:ASPNETCORE_ENVIRONMENT = 'Development'
 
 # The quotes inside the strings matter: the folder names contain spaces.
 $site = Start-Process dotnet -PassThru -NoNewWindow `
-    -ArgumentList 'run', '--project', "`"$webRoot`"", '--no-launch-profile', '--urls', $siteUrl `
+    -ArgumentList 'run', '--project', "`"$webRoot`"", '--configuration', 'Release', '--no-launch-profile', '--urls', $siteUrl `
     -RedirectStandardOutput $logFile -RedirectStandardError $errorLog
 
 try {
@@ -85,30 +97,36 @@ try {
         Stop-WithError "The site didn't start. Is it already running somewhere? Details: $logFile and $errorLog"
     }
 
-    # ------------------------------------------- 4. Print /cv to a PDF
-    Write-Host "Saving /cv as a PDF with $(Split-Path $browser -Leaf)..." -ForegroundColor Cyan
-    $before = if (Test-Path $pdfPath) { (Get-Item $pdfPath).LastWriteTimeUtc } else { [datetime]::MinValue }
+    # ------------------------------------- 4. Print each page to a PDF
+    foreach ($export in $exports) {
+        $pdfPath = Join-Path $webRoot ('wwwroot\' + ($export.File -replace '/', '\'))
+        New-Item -ItemType Directory -Force (Split-Path $pdfPath -Parent) | Out-Null
 
-    $arguments = @(
-        '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-        "`"--user-data-dir=$browserProfile`"",
-        '--no-pdf-header-footer', '--print-to-pdf-no-header',     # no date, title or page address on the paper
-        "`"--print-to-pdf=$pdfPath`"",
-        "$siteUrl/cv"
-    )
-    $print = Start-Process $browser -ArgumentList $arguments -PassThru -WindowStyle Hidden
-    if (-not $print.WaitForExit(60000)) {
-        $print.Kill()
-        Stop-WithError 'The browser took too long to make the PDF.'
+        Write-Host "Saving $($export.Page) as a PDF with $(Split-Path $browser -Leaf)..." -ForegroundColor Cyan
+        $before = if (Test-Path $pdfPath) { (Get-Item $pdfPath).LastWriteTimeUtc } else { [datetime]::MinValue }
+
+        $arguments = @(
+            '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+            "`"--user-data-dir=$browserProfile`"",
+            '--no-pdf-header-footer', '--print-to-pdf-no-header',     # no date, title or page address on the paper
+            "`"--print-to-pdf=$pdfPath`"",
+            "$siteUrl$($export.Page)"
+        )
+        $print = Start-Process $browser -ArgumentList $arguments -PassThru -WindowStyle Hidden
+        if (-not $print.WaitForExit(60000)) {
+            $print.Kill()
+            Stop-WithError 'The browser took too long to make the PDF.'
+        }
+
+        if (-not (Test-Path $pdfPath) -or (Get-Item $pdfPath).LastWriteTimeUtc -le $before) {
+            Stop-WithError "The browser finished, but no new PDF was saved for $($export.Page)."
+        }
+
+        $relativePath = $pdfPath.Substring($repoRoot.Length + 1)
+        Write-Host ('  Saved {0} ({1:N0} KB).' -f $relativePath, ((Get-Item $pdfPath).Length / 1KB)) -ForegroundColor Green
     }
 
-    if (-not (Test-Path $pdfPath) -or (Get-Item $pdfPath).LastWriteTimeUtc -le $before) {
-        Stop-WithError 'The browser finished, but no new PDF was saved.'
-    }
-
-    $relativePath = $pdfPath.Substring($repoRoot.Length + 1)
-    Write-Host ('Done. Saved {0} ({1:N0} KB).' -f $relativePath, ((Get-Item $pdfPath).Length / 1KB)) -ForegroundColor Green
-    Write-Host 'Open it to check it, then publish and upload the site as usual.'
+    Write-Host 'Done. Open the PDFs to check them, then publish and upload the site as usual.' -ForegroundColor Green
 }
 finally {
     # ----------------------------------------------- 5. Stop the site

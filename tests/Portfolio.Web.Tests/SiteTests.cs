@@ -68,6 +68,7 @@ public class SiteTests(WebApplicationFactory<Program> factory) : IClassFixture<W
 
     [Theory]
     [InlineData("/projects/no-such-project")]
+    [InlineData("/cv/no-such-version")]
     [InlineData("/definitely-not-a-page")]
     public async Task Unknown_pages_return_404_with_the_custom_page(string url)
     {
@@ -90,15 +91,47 @@ public class SiteTests(WebApplicationFactory<Program> factory) : IClassFixture<W
     }
 
     [Fact]
-    public async Task Cv_pdf_can_be_downloaded()
+    public async Task Every_cv_version_has_its_own_page_with_its_role_and_summary()
     {
-        var cvUrl = TestData.Content.Profile.CvUrl;
-        if (cvUrl is null) return; // no CV in profile.json, nothing to check
+        foreach (var version in TestData.Content.Profile.Cv.Versions)
+        {
+            var response = await _client.GetAsync($"/cv/{version.Slug}");
+            var html = await response.Content.ReadAsStringAsync();
 
-        var response = await _client.GetAsync($"/{cvUrl}");
+            Assert.True(response.StatusCode == HttpStatusCode.OK, $"/cv/{version.Slug} returned {response.StatusCode}");
+            Assert.Contains(Html.Encode(version.Role), html);
+            Assert.Contains(Html.Encode(version.Summary), html);
+        }
+    }
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
+    [Fact]
+    public async Task The_header_cv_link_always_goes_to_the_main_cv()
+    {
+        // On /cv/it-support, ASP.NET would happily reuse "it-support" in the header's link
+        // unless _Layout.cshtml says otherwise. This makes sure it doesn't.
+        foreach (var version in TestData.Content.Profile.Cv.Versions)
+        {
+            var html = await _client.GetStringAsync($"/cv/{version.Slug}");
+
+            Assert.Contains("class=\"site-nav__cv\" href=\"/cv\"", html);
+        }
+    }
+
+    [Fact]
+    public async Task Cv_pdfs_can_be_downloaded()
+    {
+        var profile = TestData.Content.Profile;
+
+        // The main CV and every version that has a PDF (both are optional in profile.json)
+        var pdfs = profile.Cv.Versions.Select(version => version.PdfUrl).Prepend(profile.CvUrl).OfType<string>();
+
+        foreach (var pdf in pdfs)
+        {
+            var response = await _client.GetAsync($"/{pdf}");
+
+            Assert.True(response.StatusCode == HttpStatusCode.OK, $"/{pdf} returned {response.StatusCode}");
+            Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
+        }
     }
 
     [Fact]

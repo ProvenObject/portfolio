@@ -86,12 +86,13 @@ app.MapPost("/api/terminal", (TerminalRequest request, TerminalService terminal)
     terminal.Execute(request.Input));
 
 // sitemap.xml tells search engines which pages exist.
-// It's built from projects.json, so new projects are included automatically.
+// It's built from the JSON files, so new projects and CV versions are included automatically.
 app.MapGet("/sitemap.xml", (HttpRequest request, ContentService content) =>
 {
     var baseUrl = $"{request.Scheme}://{request.Host}{request.PathBase}";
 
     var paths = new List<string> { "/", "/projects", "/cv" };
+    paths.AddRange(content.Profile.Cv.Versions.Select(version => $"/cv/{version.Slug}"));
     paths.AddRange(content.Projects.Select(project => $"/projects/{project.Slug}"));
 
     XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";

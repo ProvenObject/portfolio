@@ -27,6 +27,59 @@
     "liveUrl": "https://lawforceps.co.za/"
   },
   {
+    "slug": "portfolio-site",
+    "title": "This portfolio",
+    "summary": "The site you're on: ASP.NET Core Razor Pages on .NET 10, with content in JSON files, a small C# API behind the terminal and a CV page that saves to PDF.",
+    "description": [
+      "I wanted my portfolio to be a C# project itself, something I keep improving as I learn. Pages are built with Razor Pages, my profile and projects live in two JSON files, and the terminal on the home page sends commands to a minimal API written in C#.",
+      "The design is deliberately simple and quick to load: no frameworks, no web fonts and very little JavaScript. I built it with an AI pair programmer, and I'm working through every part of it so I can maintain it myself."
+    ],
+    "highlights": [
+      "Razor Pages with a shared layout and partial views",
+      "Content loaded from JSON with System.Text.Json and checked at start-up",
+      "Interactive terminal backed by a minimal API endpoint",
+      "Printable CV page built from the same content as the site",
+      "Sitemap, robots.txt, custom error pages and security headers",
+      "Unit and integration tests with xUnit"
+    ],
+    "learned": [
+      "How an ASP.NET Core app fits together: services, middleware and pages",
+      "Dependency injection and minimal APIs",
+      "Writing tests that protect the site when I change things"
+    ],
+    "tech": [ "C#", "ASP.NET Core", ".NET", "Razor Pages", "xUnit", "JavaScript", "HTML & CSS" ],
+    "status": "InProgress",
+    "role": "Solo project",
+    "year": 2026,
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/portfolio"
+  },
+  {
+    "slug": "student-management-system",
+    "title": "Student Management System",
+    "summary": "A C# console app for managing student records (add, view, search, update and delete) with JSON persistence and LINQ-powered reports.",
+    "description": [
+      "A console application for keeping track of students and their marks. Records are saved to a JSON file, so nothing is lost when the app closes.",
+      "The report screen uses LINQ to work out class statistics: pass and fail counts, the class average, the highest and lowest averages, and a ranking of every student."
+    ],
+    "highlights": [
+      "Full CRUD: add, view, search, update and delete students",
+      "Unique student ID validation and reusable input helpers",
+      "LINQ reports: pass/fail, class average, highest and lowest, rankings",
+      "Saves and loads data automatically from students.json"
+    ],
+    "learned": [
+      "Splitting code into classes with clear jobs: model, data service, report service",
+      "Querying collections with LINQ: Where, Average, OrderByDescending",
+      "Saving and loading objects as JSON"
+    ],
+    "tech": [ "C#", ".NET", "LINQ", "JSON" ],
+    "status": "Complete",
+    "role": "Solo project",
+    "featured": true,
+    "sourceUrl": "https://github.com/ProvenObject/Student-Management-System"
+  },
+  {
     "slug": "thuso-ai",
     "title": "Thušo AI",
     "summary": "An AI assistant that helps people, especially persons with disabilities, find the government services they need and service points they can reach in Limpopo.",
@@ -85,31 +138,6 @@
     "sourceUrl": "https://github.com/ProvenObject/Smart-Pantry-Manager"
   },
   {
-    "slug": "student-management-system",
-    "title": "Student Management System",
-    "summary": "A C# console app for managing student records (add, view, search, update and delete) with JSON persistence and LINQ-powered reports.",
-    "description": [
-      "A console application for keeping track of students and their marks. Records are saved to a JSON file, so nothing is lost when the app closes.",
-      "The report screen uses LINQ to work out class statistics: pass and fail counts, the class average, the highest and lowest averages, and a ranking of every student."
-    ],
-    "highlights": [
-      "Full CRUD: add, view, search, update and delete students",
-      "Unique student ID validation and reusable input helpers",
-      "LINQ reports: pass/fail, class average, highest and lowest, rankings",
-      "Saves and loads data automatically from students.json"
-    ],
-    "learned": [
-      "Splitting code into classes with clear jobs: model, data service, report service",
-      "Querying collections with LINQ: Where, Average, OrderByDescending",
-      "Saving and loading objects as JSON"
-    ],
-    "tech": [ "C#", ".NET", "LINQ", "JSON" ],
-    "status": "Complete",
-    "role": "Solo project",
-    "featured": true,
-    "sourceUrl": "https://github.com/ProvenObject/Student-Management-System"
-  },
-  {
     "slug": "tetris",
     "title": "Tetris in Java Swing",
     "summary": "A complete Tetris game built from scratch in pure Java Swing, with rotation, hard drops, line clearing, scoring, levels, pause and restart.",
@@ -134,34 +162,6 @@
     "role": "Solo project",
     "featured": true,
     "sourceUrl": "https://github.com/ProvenObject/Tetris-game"
-  },
-  {
-    "slug": "portfolio-site",
-    "title": "This portfolio",
-    "summary": "The site you're on: ASP.NET Core Razor Pages on .NET 10, with content in JSON files, a small C# API behind the terminal and a CV page that saves to PDF.",
-    "description": [
-      "I wanted my portfolio to be a C# project itself, something I keep improving as I learn. Pages are built with Razor Pages, my profile and projects live in two JSON files, and the terminal on the home page sends commands to a minimal API written in C#.",
-      "The design is deliberately simple and quick to load: no frameworks, no web fonts and very little JavaScript. I built it with an AI pair programmer, and I'm working through every part of it so I can maintain it myself."
-    ],
-    "highlights": [
-      "Razor Pages with a shared layout and partial views",
-      "Content loaded from JSON with System.Text.Json and checked at start-up",
-      "Interactive terminal backed by a minimal API endpoint",
-      "Printable CV page built from the same content as the site",
-      "Sitemap, robots.txt, custom error pages and security headers",
-      "Unit and integration tests with xUnit"
-    ],
-    "learned": [
-      "How an ASP.NET Core app fits together: services, middleware and pages",
-      "Dependency injection and minimal APIs",
-      "Writing tests that protect the site when I change things"
-    ],
-    "tech": [ "C#", "ASP.NET Core", ".NET", "Razor Pages", "xUnit", "JavaScript", "HTML & CSS" ],
-    "status": "InProgress",
-    "role": "Solo project",
-    "year": 2026,
-    "featured": true,
-    "sourceUrl": "https://github.com/ProvenObject/portfolio"
   },
   {
     "slug": "grade-calculator",

@@ -1,24 +1,24 @@
 {
   "name": "Tokelo Mashiane",
   "firstName": "Tokelo",
-  "role": "Junior .NET Developer",
+  "role": "C# .NET Developer",
   "headline": "I build websites and web applications with C#, ASP.NET Core and SQL Server, and I've just completed a BSc in Information Technology.",
   "email": "tokelo.mashiane.dev@gmail.com",
   "website": "https://tokelomashiane.com",
-  "availability": "Open to junior developer roles and freelance projects",
-  "seoDescription": "Tokelo Mashiane is a junior .NET developer who builds websites and web applications with C#, ASP.NET Core and SQL Server. Projects, experience and CV.",
+  "availability": "Open to .NET developer and IT support roles, graduate programmes and freelance work",
+  "seoDescription": "Tokelo Mashiane is a C# and .NET developer who builds websites and web applications with ASP.NET Core and SQL Server. Projects, experience and CV.",
   "cvUrl": "files/tokelo-mashiane-cv.pdf",
   "photo": null,
 
   "about": [
-    "I'm a junior .NET developer. I completed a BSc in Information Technology (NQF 7) at Richfield Graduate Institute of Technology in 2026, and I graduate in 2027. I like building practical software that solves a real problem for a business or a community.",
-    "Since April 2025 I've worked part-time as an IT and operations assistant at Lawforce Protection Services. I built and maintain the company's website and the online system its training centre uses for student registrations.",
+    "I'm a C# and .NET developer. Most of what I build uses ASP.NET Core and SQL Server, and I've also made projects in Java, Android and Node.js. I completed a BSc in Information Technology (NQF 7) at Richfield Graduate Institute of Technology in 2026, and I graduate in 2027. I like building practical software that solves a real problem for a business or a community.",
+    "Since April 2025 I've worked part-time as an IT and operations assistant at Lawforce Protection Services. I built and maintain the company's website and the online system its training centre uses for student registrations. I also help staff with IT problems such as printers, email and software installs, and look after learner records and reports.",
     "Outside of work I play a lot of games, Halo and Call of Duty especially, and I'm teaching myself game development. If I make a game, you'll find it here."
   ],
 
   "aiNote": "I use AI tools such as ChatGPT, GitHub Copilot and Claude to learn faster, review my code and get past problems. This site was built with an AI pair programmer, and I'm working through every part of it so I can maintain it myself.",
 
-  "contactBlurb": "I'm looking for a junior developer role, and I also take on freelance work. If you need a website or web app built, or you'd like to talk about a role, email me.",
+  "contactBlurb": "I'm looking for my first full-time role as a C# and .NET developer or in IT support, and I also take on freelance work. If you need a website or web app built, or you'd like to talk about a role, email me.",
 
   "socials": [
     { "label": "GitHub", "url": "https://github.com/ProvenObject" },
@@ -26,10 +26,15 @@
   ],
 
   "skills": [
-    { "title": "Languages", "items": [ "C#", "Java", "JavaScript", "SQL", "HTML & CSS" ] },
-    { "title": "Frameworks & platforms", "items": [ "ASP.NET Core", ".NET", "Spring Boot", "Android", "Node.js & Express" ] },
-    { "title": "Data", "items": [ "SQL Server", "SQLite", "JSON" ] },
-    { "title": "Tools", "items": [ "Git & GitHub", "Visual Studio", "VS Code", "Android Studio", "IIS & Windows hosting" ] }
+    // C# and .NET first: that's the main skill set. IT support comes next,
+    // and "Also used in projects" holds the rest, from the projects on this site.
+    { "title": "C# & .NET", "items": [ "C#", ".NET", "ASP.NET Core", "Razor Pages", "LINQ" ] },
+    { "title": "Data", "items": [ "SQL Server", "SQL", "SQLite", "JSON" ] },
+    { "title": "Web", "items": [ "HTML & CSS", "JavaScript" ] },
+    { "title": "Tools", "items": [ "Visual Studio", "VS Code", "Git & GitHub", "IIS & Windows hosting" ] },
+    { "title": "IT support", "items": [ "Windows 10 & 11 (including upgrades)", "Microsoft Office installs", "Printer and email support", "PC upgrades (RAM)", "Website hosting & support", "Networking fundamentals" ] },
+    { "title": "Office", "items": [ "Word, Excel, Outlook & PowerPoint", "Microsoft Teams", "Data capturing & records" ] },
+    { "title": "Also used in projects", "items": [ "Java", "Android & Android Studio", "Node.js & Express" ] }
   ],
 
   "learning": [
@@ -49,7 +54,9 @@
       "points": [
         "Built and maintain the company website (lawforceps.co.za), including secure administrator access.",
         "Built and maintain the online system that captures, stores, updates and retrieves student registration records for the training centre.",
-        "Support PSIRA training administration: learner documents, uploads and course reports.",
+        "Help staff with everyday IT problems: printers, email on the company's own domain, and installing software such as Microsoft Office.",
+        "Capture and manage learner records for PSIRA training administration: documents, uploads and course reports.",
+        "Write reports for the director on client contracts, government funding programmes and competitors.",
         "Prepare tender submissions, service quotations and monthly duty rosters for client sites."
       ]
     }
@@ -75,11 +82,25 @@
   ],
 
   "cv": {
-    "summary": "I'm a junior .NET developer who builds websites and web applications with C#, ASP.NET Core and SQL Server. I completed a BSc in Information Technology (NQF 7) in 2026 and graduate in 2027. Since April 2025 I've built and maintained the website and student-registration system of a security company and training centre, where I also support the office administration part-time.",
+    "label": "Developer",
+    "summary": "I'm a C# and .NET developer who builds websites and web applications with ASP.NET Core and SQL Server. I completed a BSc in Information Technology (NQF 7) in 2026 and graduate in 2027. Since April 2025 I've built and maintained the website and student-registration system of a security company and training centre, where I also help staff with IT problems and handle records, data capturing and reports.",
     "extras": [
       "Languages: English, Sepedi, Sesotho and Setswana; some Afrikaans, isiZulu and isiXhosa",
       "Driver's licence: Code C1",
       "References available on request"
+    ],
+
+    // Other versions of the CV, each with its own page (/cv/it-support) and PDF.
+    // Everything not listed here (experience, projects, education...) is shared.
+    "versions": [
+      {
+        "slug": "it-support",
+        "label": "IT support",
+        "role": "IT Support Technician",
+        "summary": "IT graduate with hands-on support experience. Since April 2025 I've helped the staff of a security company and training centre with printers, email and software installs, and I built and maintain the company's website and student-registration system. I completed a BSc in Information Technology (NQF 7) in 2026, graduating in 2027, with modules in networks and cyber security. I'm comfortable with Windows 10 and 11, Microsoft Office and basic hardware upgrades, and I speak English, Sepedi, Sesotho and Setswana.",
+        "skillsFirst": [ "IT support", "Office" ],
+        "pdfUrl": "files/tokelo-mashiane-it-support-cv.pdf"
+      }
     ]
   }
 }

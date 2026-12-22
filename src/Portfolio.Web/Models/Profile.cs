@@ -14,7 +14,7 @@ public class Profile
     public required string Name { get; init; }
     public required string FirstName { get; init; }
 
-    /// <summary>Your job title, e.g. "Junior .NET Developer".</summary>
+    /// <summary>Your job title, e.g. "C# .NET Developer".</summary>
     public required string Role { get; init; }
 
     /// <summary>The sentence or two under your name at the top of the home page.</summary>
@@ -25,7 +25,7 @@ public class Profile
     /// <summary>This site's address, e.g. "https://tokelomashiane.com". Printed on the CV.</summary>
     public string? Website { get; init; }
 
-    /// <summary>The line above your name, e.g. "Open to junior developer roles".</summary>
+    /// <summary>The line above your name, e.g. "Open to developer roles".</summary>
     public string Availability { get; init; } = "";
 
     /// <summary>The description Google shows under your site in search results (about 150 characters).</summary>
@@ -104,9 +104,40 @@ public class TimelineEntry
 /// <summary>The parts of the CV that aren't already somewhere else on the site.</summary>
 public class CvDetails
 {
+    /// <summary>A short name for the main CV, e.g. "Developer". Shown on the CV page when there are other versions.</summary>
+    public string Label { get; init; } = "Main";
+
     /// <summary>The short profile paragraph at the top of the CV.</summary>
     public string Summary { get; init; } = "";
 
     /// <summary>Anything else worth a line: languages you speak, driver's licence, references...</summary>
     public List<string> Extras { get; init; } = [];
+
+    /// <summary>
+    /// Other versions of the CV for other kinds of jobs, e.g. IT support. Each one gets its own
+    /// page (/cv/it-support) and PDF, with its own job title, profile paragraph and skill order.
+    /// </summary>
+    public List<CvVersion> Versions { get; init; } = [];
+}
+
+/// <summary>Another version of the CV, aimed at a different kind of job.</summary>
+public class CvVersion
+{
+    /// <summary>The end of its address: "it-support" gives /cv/it-support. Lowercase letters, numbers and dashes.</summary>
+    public required string Slug { get; init; }
+
+    /// <summary>A short name for it on the CV page and in the Contact section, e.g. "IT support".</summary>
+    public required string Label { get; init; }
+
+    /// <summary>The job title under your name on this version, e.g. "IT Support Technician".</summary>
+    public required string Role { get; init; }
+
+    /// <summary>The profile paragraph at the top of this version.</summary>
+    public required string Summary { get; init; }
+
+    /// <summary>Skill groups to list first, by title, e.g. ["IT support"]. The other groups follow in their usual order.</summary>
+    public List<string> SkillsFirst { get; init; } = [];
+
+    /// <summary>Optional: this version as a PDF in wwwroot, made by tools/export-cv.ps1. Null hides its download links.</summary>
+    public string? PdfUrl { get; init; }
 }

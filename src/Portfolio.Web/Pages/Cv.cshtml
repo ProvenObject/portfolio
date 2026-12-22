@@ -1,18 +1,32 @@
-@page
+@page "/cv/{version?}"
 @model CvModel
 @{
     // Everything here comes from Data/profile.json and Data/projects.json.
-    // To refresh the downloadable PDF after editing them, run tools/export-cv.ps1 (see README.md).
+    // To refresh the downloadable PDFs after editing them, run tools/export-cv.ps1 (see README.md).
+    // "{version?}" above: the "?" makes it optional, so both /cv and /cv/it-support open this page.
     var profile = Model.Profile;
-    ViewData["Title"] = "CV";
-    ViewData["Description"] = $"The CV of {profile.Name}, {profile.Role}.";
-    var cvLink = profile.CvUrl is null ? null : Url.Content("~/" + profile.CvUrl);
+    ViewData["Title"] = Model.Version is null ? "CV" : $"{Model.Version.Label} CV";
+    ViewData["Description"] = $"The CV of {profile.Name}, {Model.Role}.";
+    var cvLink = Model.PdfUrl is null ? null : Url.Content("~/" + Model.PdfUrl);
 }
 
 <div class="container cv-page">
     @* The buttons aren't printed: "no-print" hides them (site.css, section 17) *@
     <div class="cv-page__bar no-print">
         <a class="back-link" asp-page="/Index">← Home</a>
+
+        @if (profile.Cv.Versions.Count > 0)
+        {
+            @* A switch between the versions of the CV. aria-current marks the one on screen. *@
+            <nav class="cv-versions" aria-label="Versions of this CV">
+                <a asp-page="/Cv" asp-route-version="" aria-current="@(Model.Version is null ? "page" : null)">@profile.Cv.Label</a>
+                @foreach (var version in profile.Cv.Versions)
+                {
+                    <a asp-page="/Cv" asp-route-version="@version.Slug" aria-current="@(version == Model.Version ? "page" : null)">@version.Label</a>
+                }
+            </nav>
+        }
+
         <div class="actions">
             @if (cvLink is not null)
             {
@@ -25,7 +39,7 @@
     <article class="cv">
         <header class="cv__header">
             <h1 class="cv__name">@profile.Name</h1>
-            <p class="cv__role">@profile.Role</p>
+            <p class="cv__role">@Model.Role</p>
             <p class="cv__contact">
                 <a href="mailto:@profile.Email">@profile.Email</a>
                 @if (profile.Website is not null)
@@ -39,11 +53,11 @@
             </p>
         </header>
 
-        @if (!string.IsNullOrEmpty(profile.Cv.Summary))
+        @if (!string.IsNullOrEmpty(Model.Summary))
         {
             <section class="cv__section">
                 <h2>Profile</h2>
-                <p>@profile.Cv.Summary</p>
+                <p>@Model.Summary</p>
             </section>
         }
 
@@ -127,12 +141,12 @@
             </section>
         }
 
-        @if (profile.Skills.Count > 0)
+        @if (Model.Skills.Count > 0)
         {
             <section class="cv__section">
                 <h2>Skills</h2>
                 <dl class="cv__skills">
-                    @foreach (var group in profile.Skills)
+                    @foreach (var group in Model.Skills)
                     {
                         <dt>@group.Title</dt>
                         <dd>@string.Join(", ", group.Items)</dd>

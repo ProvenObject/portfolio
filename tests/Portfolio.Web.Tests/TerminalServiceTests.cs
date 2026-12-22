@@ -130,4 +130,13 @@ public class TerminalServiceTests
         Assert.Contains(result.Lines, line => line.Href == $"/{cvUrl}");
         Assert.Contains(result.Lines, line => line.Href == "/cv");
     }
+
+    [Fact]
+    public void Honest_is_a_hidden_easter_egg()
+    {
+        var text = AllText(_terminal.Execute("honest"));
+
+        Assert.Contains("honest work", text);
+        Assert.DoesNotContain("honest", AllText(_terminal.Execute("help")));
+    }
 }

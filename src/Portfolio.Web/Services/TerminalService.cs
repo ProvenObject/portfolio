@@ -81,6 +81,7 @@ public class TerminalService
             ["exit"] = new("exit", "", _ => Say("You can't exit a website, but closing the tab works.", "muted"), Hidden: true),
             ["games"] = new("games", "", _ => Say("Halo and Call of Duty, mostly. I'm also teaching myself game development.", "accent"), Hidden: true),
             ["ring"] = new("ring", "", _ => Ring(), Hidden: true),
+            ["honest"] = new("honest", "", _ => Say("It ain't much, but it's honest work.", "accent"), Hidden: true),
         };
     }
 
@@ -249,12 +250,20 @@ public class TerminalService
             return Say("My CV isn't online yet. Type 'contact' and ask me for a copy.", "muted");
         }
 
-        return new TerminalResult(
-        [
+        var lines = new List<TerminalLine>
+        {
             new("My CV (PDF):", "heading"),
             new($"  → /{cvUrl}", "text", $"/{cvUrl}"),
-            new("  → /cv to read it in your browser", "text", "/cv"),
-        ]);
+        };
+
+        // The other versions, e.g. the IT support CV
+        foreach (var version in _content.Profile.Cv.Versions.Where(version => version.PdfUrl is not null))
+        {
+            lines.Add(new($"  → /{version.PdfUrl} ({version.Label} version)", "text", $"/{version.PdfUrl}"));
+        }
+
+        lines.Add(new("  → /cv to read it in your browser", "text", "/cv"));
+        return new TerminalResult(lines);
     }
 
     private static TerminalResult Echo(string argument) =>

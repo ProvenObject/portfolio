@@ -30,8 +30,8 @@
 
     @* The site has a light and a dark look, and follows the visitor's device setting *@
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eceef2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151b2c" media="(prefers-color-scheme: dark)" />
 
     @* Preview card when the link is shared on LinkedIn, WhatsApp, X and so on *@
     <meta property="og:type" content="website" />
@@ -66,7 +66,9 @@
                     <li><a asp-page="/Index" asp-fragment="about">About</a></li>
                     <li><a asp-page="/Index" asp-fragment="experience">Experience</a></li>
                     <li><a asp-page="/Index" asp-fragment="contact">Contact</a></li>
-                    <li><a class="site-nav__cv" asp-page="/Cv">CV</a></li>
+                    @* asp-route-version="" always links to the main CV. Without it, on /cv/it-support
+                       ASP.NET would reuse "it-support" from the current address. *@
+                    <li><a class="site-nav__cv" asp-page="/Cv" asp-route-version="">CV</a></li>
                 </ul>
             </nav>
         </div>

@@ -40,11 +40,13 @@ public class ContentService
     public ContentService(string dataFolder)
     {
         Profile = LoadJson<Profile>(Path.Combine(dataFolder, "profile.json"));
+        CheckCvVersions(Profile.Cv.Versions);
 
         var projects = LoadJson<List<Project>>(Path.Combine(dataFolder, "projects.json"));
         CheckProjects(projects);
 
-        // Number the projects 1, 2, 3... in file order (shown on the cards as #01, #02...).
+        // Number the projects 1, 2, 3... in file order. The terminal shows the numbers
+        // ("project 2"), and the cards use them to pick a cover colour.
         for (var i = 0; i < projects.Count; i++)
         {
             projects[i].Number = i + 1;
@@ -121,6 +123,28 @@ public class ContentService
         {
             throw new InvalidDataException(
                 $"projects.json: two projects use the slug '{duplicate.Key}'. Every slug must be unique.");
+        }
+    }
+
+    /// <summary>The same checks for the other versions of the CV in profile.json, whose slugs are page addresses too.</summary>
+    private static void CheckCvVersions(List<CvVersion> versions)
+    {
+        foreach (var version in versions)
+        {
+            if (!IsValidSlug(version.Slug))
+            {
+                throw new InvalidDataException(
+                    $"profile.json: the CV version slug '{version.Slug}' is not valid. " +
+                    "Use lowercase letters, numbers and dashes, e.g. \"it-support\".");
+            }
+        }
+
+        var duplicate = versions.GroupBy(version => version.Slug, StringComparer.OrdinalIgnoreCase)
+                                .FirstOrDefault(group => group.Count() > 1);
+        if (duplicate is not null)
+        {
+            throw new InvalidDataException(
+                $"profile.json: two CV versions use the slug '{duplicate.Key}'. Every slug must be unique.");
         }
     }
 

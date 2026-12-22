@@ -62,8 +62,10 @@ public class ContentServiceTests
     {
         var profile = _content.Profile;
 
-        // Both are optional, so only check the ones profile.json mentions.
-        foreach (var file in new[] { profile.CvUrl, profile.Photo }.OfType<string>())
+        // All are optional, so only check the ones profile.json mentions.
+        var files = new[] { profile.CvUrl, profile.Photo }.Concat(profile.Cv.Versions.Select(version => version.PdfUrl));
+
+        foreach (var file in files.OfType<string>())
         {
             Assert.True(File.Exists(Path.Combine(TestData.WwwRootFolder, file)), $"profile.json points to a file that doesn't exist: wwwroot/{file}");
         }
@@ -159,15 +161,39 @@ public class ContentServiceTests
         Assert.Contains("projects.json", error.Message);
     }
 
+    [Theory]
+    [InlineData("""[ { "slug": "IT Support", "label": "IT", "role": "R", "summary": "S" } ]""")]
+    [InlineData("""[ { "slug": "it", "label": "A", "role": "R", "summary": "S" }, { "slug": "it", "label": "B", "role": "R", "summary": "S" } ]""")]
+    public void Cv_versions_with_bad_or_duplicate_slugs_are_rejected(string versionsJson)
+    {
+        var profileJson = $$"""
+            { "name": "A B", "firstName": "A", "role": "R", "headline": "H", "email": "a@b.c",
+              "cv": { "versions": {{versionsJson}} } }
+            """;
+        var folder = CreateDataFolder("[]", profileJson);
+
+        var error = Assert.Throws<InvalidDataException>(() => new ContentService(folder));
+        Assert.Contains("profile.json", error.Message);
+    }
+
     /// <summary>
-    /// Makes a temporary Data folder: the real profile.json plus the projects.json we give it.
+    /// Makes a temporary Data folder with the projects.json we give it, and either
+    /// the real profile.json or one we give it.
     /// </summary>
-    private static string CreateDataFolder(string projectsJson)
+    private static string CreateDataFolder(string projectsJson, string? profileJson = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "portfolio-tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
 
-        File.Copy(Path.Combine(TestData.DataFolder, "profile.json"), Path.Combine(folder, "profile.json"));
+        if (profileJson is null)
+        {
+            File.Copy(Path.Combine(TestData.DataFolder, "profile.json"), Path.Combine(folder, "profile.json"));
+        }
+        else
+        {
+            File.WriteAllText(Path.Combine(folder, "profile.json"), profileJson);
+        }
+
         File.WriteAllText(Path.Combine(folder, "projects.json"), projectsJson);
 
         return folder;
